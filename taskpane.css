@@ -1,0 +1,29 @@
+:root { --accent: #5b3fd1; --ink: #1e2a78; --muted: #6c6c7a; --border: #e1e1ea; --ok: #217346; --bad: #c01c28; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: #1d1d26; background: #fff; }
+.top { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--ink); font-size: 16px; }
+main { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+h2 { margin: 0; font-size: 15px; }
+.muted { color: var(--muted); font-size: 12px; margin: 0; }
+.doc { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.doc .ext { width: 34px; height: 40px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-size: 10px; font-weight: 700; flex: none; }
+.ext.pdf { background: var(--bad); } .ext.docx, .ext.doc { background: #2b579a; } .ext.xlsx, .ext.xls { background: var(--ok); }
+.doc .name { font-weight: 600; word-break: break-word; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.list label { cursor: pointer; }
+.list input { position: absolute; opacity: 0; }
+.list input:checked + .doc { border-color: var(--accent); box-shadow: 0 0 0 2px #5b3fd133; }
+.actions { display: grid; gap: 8px; }
+button, .btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 38px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.primary { background: var(--accent); color: #fff; }
+.secondary { background: #f0eefb; color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+.status { padding: 10px 12px; border-radius: 10px; background: #f6f6f9; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+.status.ok { background: #e9f5ee; }
+.status.err { background: #fbeaec; color: var(--bad); }
+.steps { margin: 0; padding-left: 18px; }
+.steps li.done { color: var(--ok); }
+.steps li.now { font-weight: 600; }
+.foot { padding: 0 16px 16px; color: var(--muted); font-size: 11px; }
+.empty { text-align: center; padding: 24px 8px; color: var(--muted); }
+.status[hidden] { display: none; }

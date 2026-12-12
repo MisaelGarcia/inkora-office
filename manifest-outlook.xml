@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Complemento Inkora para Outlook. Se instala desde "Agregar un complemento personalizado". -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+  <Id>a320a378-80a5-4f0f-a64b-7646596d8afe</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Inkora</ProviderName>
+  <DefaultLocale>es-ES</DefaultLocale>
+  <DisplayName DefaultValue="Inkora">
+    <Override Locale="en-US" Value="Inkora"/>
+  </DisplayName>
+  <Description DefaultValue="Envía el documento a Inkora para firmarlo o rellenarlo.">
+    <Override Locale="en-US" Value="Send the document to Inkora to sign or fill it in."/>
+  </Description>
+  <IconUrl DefaultValue="https://misaelgarcia.github.io/inkora-office/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://misaelgarcia.github.io/inkora-office/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://misaelgarcia.github.io/inkora-office/"/>
+  <AppDomains>
+    <AppDomain>https://login.microsoftonline.com</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.8"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://misaelgarcia.github.io/inkora-office/taskpane.html"/>
+        <RequestedHeight>300</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.8">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="Inkora.Mail.Group">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="Inkora.Mail.Button">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>InkoraPanel</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://misaelgarcia.github.io/inkora-office/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://misaelgarcia.github.io/inkora-office/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://misaelgarcia.github.io/inkora-office/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://misaelgarcia.github.io/inkora-office/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://misaelgarcia.github.io/inkora-office/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Inkora">
+          <bt:Override Locale="en-US" Value="Inkora"/>
+        </bt:String>
+        <bt:String id="Button.Label" DefaultValue="Enviar a Inkora">
+          <bt:Override Locale="en-US" Value="Send to Inkora"/>
+          <bt:Override Locale="fr-FR" Value="Envoyer à Inkora"/>
+          <bt:Override Locale="nl-NL" Value="Naar Inkora"/>
+          <bt:Override Locale="nl-BE" Value="Naar Inkora"/>
+          <bt:Override Locale="de-DE" Value="An Inkora senden"/>
+        </bt:String>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Tip" DefaultValue="Envía el documento a Inkora para firmarlo o rellenarlo.">
+          <bt:Override Locale="en-US" Value="Send the document to Inkora to sign or fill it in."/>
+          <bt:Override Locale="fr-FR" Value="Envoyer le document à Inkora pour le signer ou le remplir."/>
+          <bt:Override Locale="nl-NL" Value="Stuur het document naar Inkora om het te ondertekenen of in te vullen."/>
+          <bt:Override Locale="nl-BE" Value="Stuur het document naar Inkora om het te ondertekenen of in te vullen."/>
+          <bt:Override Locale="de-DE" Value="Das Dokument zum Unterschreiben oder Ausfüllen an Inkora senden."/>
+        </bt:String>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
