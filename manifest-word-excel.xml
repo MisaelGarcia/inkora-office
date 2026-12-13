@@ -6,7 +6,7 @@
   xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
   xsi:type="TaskPaneApp">
   <Id>40f1e6bd-54b7-4322-9fee-16114d07c7fb</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.1.0</Version>
   <ProviderName>Inkora</ProviderName>
   <DefaultLocale>es-ES</DefaultLocale>
   <DisplayName DefaultValue="Inkora">
@@ -28,7 +28,7 @@
   <DefaultSettings>
     <SourceLocation DefaultValue="https://misaelgarcia.github.io/inkora-office/taskpane.html"/>
   </DefaultSettings>
-  <Permissions>ReadDocument</Permissions>
+  <Permissions>ReadAllDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Hosts>
         <Host xsi:type="Document">
